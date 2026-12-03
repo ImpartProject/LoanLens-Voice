@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LoanLens Ops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&display=swap"><link rel="stylesheet" href="/static/styles.css"></head>
+<body><div class="admin">
+<h1>LoanLens ops: tokens, guardrails, evals</h1>
+<div class="tokenrow"><input id="tok" type="password" placeholder="Admin token" autocomplete="off"><button class="btn small" id="go">Load</button><select id="hrs"><option value="1">1h</option><option value="24" selected>24h</option><option value="168">7d</option></select><span id="mode" class="dim"></span></div>
+<p class="err" id="err" hidden></p>
+<section><h2>Gemini token consumption</h2><div class="kpis" id="kpis"></div><svg class="spark" id="spark" viewBox="0 0 600 90" preserveAspectRatio="none" aria-label="tokens over time"></svg></section>
+<section><h2>Budgets</h2><div id="budgets"></div></section>
+<section><h2>By agent / model</h2><table id="byAgent"></table></section>
+<section><h2>Top sessions by cost</h2><table id="topSess"></table></section>
+<section><h2>Guardrail decisions</h2><table id="rules"></table><h2>Recent events</h2><table id="recentG"></table></section>
+<section><h2>Offline evaluation (latest runs)</h2><table id="evals"></table></section>
+<section><h2>Recent Gemini calls (token ledger)</h2><table id="calls"></table></section>
+<section><h2>Recent traces</h2><div id="traces"></div></section>
+</div><script type="module" src="/static/admin.js"></script></body></html>

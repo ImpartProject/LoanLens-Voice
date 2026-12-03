@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LoanLens Voice</title>
+  <meta name="theme-color" content="#14202B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="LoanLens Voice"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 21l7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>LoanLens</span></a>
+    <div class="seg" role="radiogroup" aria-label="Language" id="langSeg">
+      <button role="radio" data-lang="en" aria-checked="true">English</button>
+      <button role="radio" data-lang="ta" aria-checked="false">தமிழ்</button>
+      <button role="radio" data-lang="hi" aria-checked="false">हिन्दी</button>
+    </div>
+    <div class="meter" id="meter" hidden title="Gemini tokens used in this session"><span id="meterTok">0</span> <span class="dim" data-i18n="tokens">tokens</span> · <span id="meterCost">$0</span></div>
+  </header>
+
+  <main id="app">
+    <section class="intro" id="intro">
+      <h1 data-i18n="tagline">Hear what your loan paper really says.</h1>
+      <p class="lede" data-i18n="sub">Upload or photograph a loan, card or insurance document. Then just talk to it.</p>
+
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload a document">
+        <input type="file" id="file" accept="application/pdf,image/*" hidden>
+        <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+        <strong data-i18n="drop">Drop a loan PDF here, or choose a file</strong>
+        <div class="drop-actions">
+          <button class="btn" id="pick" data-i18n="choose">Choose file</button>
+          <button class="btn ghost" id="snap" data-i18n="photo">Take a photo</button>
+        </div>
+      </div>
+      <label class="consent"><input type="checkbox" id="consent"><span data-i18n="consent">I understand my file is deleted after 30 minutes. LoanLens does not keep or reuse it.</span></label>
+      <div class="samples"><span class="dim" data-i18n="samples">No document handy? Try a sample:</span>
+        <button class="chip" data-sample="A_personal_loan_risky">Risky personal loan</button>
+        <button class="chip" data-sample="B_personal_loan_clean">Clean personal loan</button>
+        <button class="chip" data-sample="D_hidden_insurance_injection">Hidden insurance + trick text</button>
+      </div>
+      <p class="err" id="uploadErr" role="alert" hidden></p>
+    </section>
+
+    <div class="work" id="work" hidden>
+      <section class="paper" aria-live="polite">
+        <div class="docs" id="docTabs"></div>
+        <div class="summary" id="summary"></div>
+        <h2 data-i18n="watch">What to watch</h2>
+        <ul class="flags" id="flags"></ul>
+        <ul class="goods" id="goods"></ul>
+        <div class="lens" id="lens" hidden>
+          <div class="lens-cite" id="lensCite"></div>
+          <blockquote id="lensQuote"></blockquote>
+          <div class="lens-why" id="lensWhy"></div>
+        </div>
+        <details class="read"><summary data-i18n="readpaper">Read the paper</summary><div id="clauses"></div></details>
+        <button class="btn ghost" id="compare" hidden data-i18n="compare">Compare offers</button>
+        <div class="compare" id="compareOut" hidden></div>
+      </section>
+
+      <section class="talk">
+        <div class="log" id="log" role="log" aria-live="polite"></div>
+        <div class="notices" id="notices" aria-live="assertive"></div>
+        <div class="dock">
+          <button class="lensbtn" id="mic" aria-pressed="false" aria-label="Start talking"><span class="ring" id="ring"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+          <div class="status" id="status" data-i18n="idle">Tap to talk</div>
+          <form id="typed" class="typed" autocomplete="off"><input id="typedIn" maxlength="1500" data-i18n-ph="type" placeholder="Or type a question…"><button class="btn small" data-i18n="send">Send</button></form>
+        </div>
+        <p class="disclaimer" id="disclaimer"></p>
+        <button class="linkbtn" id="del" data-i18n="del">Delete my data now</button>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

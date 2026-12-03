@@ -1,0 +1,21 @@
+{
+  "_comment": "USD per 1M tokens. INDICATIVE - verify against https://ai.google.dev/gemini-api/docs/pricing before relying on cost figures. Rates are effective-dated so the Jan 1 2027 Flash price change is handled without a redeploy. Live API re-bills the accumulated session context on every turn; the ledger sums each turn's usage_metadata snapshot for that reason.",
+  "currency": "USD",
+  "usd_inr": 88.0,
+  "models": {
+    "gemini-3.8-flash": [
+      {"effective_from": "2026-01-01", "rates": {"input_text": 0.75, "input_image": 0.75, "input_audio": 0.75, "input_video": 0.75, "cached_input": 0.075, "output_text": 3.75, "output_audio": 3.75}},
+      {"effective_from": "2027-01-01", "rates": {"input_text": 1.50, "input_image": 1.50, "input_audio": 1.50, "input_video": 1.50, "cached_input": 0.15, "output_text": 7.50, "output_audio": 7.50}}
+    ],
+    "gemini-3.8-live": [
+      {"effective_from": "2026-01-01", "rates": {"input_text": 0.75, "input_image": 1.00, "input_audio": 3.00, "input_video": 1.00, "cached_input": 0.075, "output_text": 4.50, "output_audio": 12.00}}
+    ],
+    "gemini-3.1-flash-live-preview": [
+      {"effective_from": "2026-01-01", "rates": {"input_text": 0.75, "input_image": 1.00, "input_audio": 3.00, "input_video": 1.00, "cached_input": 0.075, "output_text": 4.50, "output_audio": 12.00}}
+    ],
+    "mock": [
+      {"effective_from": "2026-01-01", "rates": {"input_text": 0.75, "input_image": 0.75, "input_audio": 3.00, "input_video": 0.75, "cached_input": 0.075, "output_text": 3.75, "output_audio": 12.00}}
+    ]
+  },
+  "default_model_rates": {"input_text": 1.50, "input_image": 1.50, "input_audio": 3.00, "input_video": 1.50, "cached_input": 0.15, "output_text": 7.50, "output_audio": 12.00}
+}
